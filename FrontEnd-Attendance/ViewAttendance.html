@@ -7,6 +7,7 @@
 
    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Libertinus+Math&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   <title>Employee Attendance Viewer</title>
   <style>
     * {
@@ -18,7 +19,7 @@
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       min-height: 100vh;
-     background: linear-gradient(135deg, #1e3c72 0%, #2a5298 25%, #3d6db8 50%, #4a7bc8 75%, #5a8fd8 100%);
+     background: white;
       padding: 20px;
     }
 
@@ -36,7 +37,7 @@
       align-items: center;
       gap: 8px;
       padding: 12px 20px;
-      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      background: black;
       backdrop-filter: blur(10px);
       border: 1px solid rgba(79, 70, 229, 0.2);
       border-radius: 50px;
@@ -75,7 +76,7 @@
     }
 
     .logo-image {
-      width: 100px;
+      width: 140px;
       height: 80px;
       object-fit: contain;
       filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.1));
@@ -83,7 +84,7 @@
     }
 
     .percentage-stat {
-        background: #4f46e5;
+        background:black;
         color: white;
         padding: 12px 20px;
         border-radius: 8px;
@@ -114,8 +115,8 @@
     }
 
     .header {
-      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-      color: white;
+      background: white;
+      color: black;
       padding: 30px;
       text-align: center;
       position: relative;
@@ -137,7 +138,7 @@
     .header h1 {
       font-size: 2.5rem;
       margin-bottom: 10px;
-      font-weight: 700;
+      font-weight: 300;
     }
 
     .header p {
@@ -197,11 +198,11 @@
     .card:hover {
       transform: translateY(-2px);
       box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-      border-color: #4f46e5;
+      border-color: black;
     }
 
     .card.active {
-      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      background: black;
       color: white;
       transform: translateY(-2px);
       box-shadow: 0 8px 25px rgba(79, 70, 229, 0.3);
@@ -300,7 +301,7 @@
 
     .profile-info p {
       font-size: 1.1rem;
-      color: #6b7280;
+      color:white;
       margin-bottom: 5px;
     }
 
@@ -336,7 +337,7 @@
     .filter-button {
       width: 100%;
       padding: 15px;
-      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      background: black;
       color: white;
       border: none;
       border-radius: 12px;
@@ -668,8 +669,8 @@
       }
       
       .logo-image {
-        width: 60px;
-        height: 60px;
+        width: 90px;
+        height: 90px;
         margin-bottom: 10px;
       }
       
@@ -716,7 +717,7 @@
       Back to Dashboard
     </button>
     <div class="header-content">
-      <img src="images/mmw_logo.png" alt="MMW Logo" class="logo-image">
+      <img src="images/new_mmw_logo.png" alt="MMW Logo" class="logo-image">
       <h1>Employee Attendance Viewer</h1>
       <p>Track and manage employee attendance efficiently</p>
     </div>
@@ -812,7 +813,7 @@
       </div>
 
       <div id="noSelection" class="no-selection">
-        <i>👥</i>
+        <i class="fas fa-users"></i>
         <h3>Select an employee to view details</h3>
         <p>Click on any employee from the list to see their information and attendance records</p>
       </div>
@@ -824,7 +825,7 @@
     let selectedEmployeeCard = null;
 
     async function fetchEmployees() {
-      const res = await fetch('https://maxmocattendance-50029336824.development.catalystappsail.in/api/view-attendance/today');
+      const res = await fetch('http://localhost:8080/api/view-attendance/today');
       const data = await res.json();
       employees = data;
       showEmployees(data);
@@ -883,7 +884,7 @@
       document.getElementById("empDesigDetail").textContent = emp.designation;
       document.getElementById("empStatusDetail").innerHTML = `<span class="status ${getStatusClass(emp.status)}">${emp.status.toUpperCase()}</span>`;
 
-      const res = await fetch(`https://maxmocattendance-50029336824.development.catalystappsail.in/api/view-attendance/overall-percentage?id=${emp.id}`);
+      const res = await fetch(`http://localhost:8080/api/view-attendance/overall-percentage?id=${emp.id}`);
       const data = await res.json();
       document.getElementById("empOverallPercentage").textContent = data.percentage + "%";
     }
@@ -919,7 +920,7 @@
           alert("Please select From and To dates");
           return;
         }
-        url = `https://maxmocattendance-50029336824.development.catalystappsail.in/api/view-attendance/filter/with-status-counts?id=${selected}&fromDate=${from}&toDate=${to}`;
+        url = `http://localhost:8080/api/view-attendance/filter/with-status-counts?id=${selected}&fromDate=${from}&toDate=${to}`;
       } else if (filterType === "month") {
         const monthInput = document.getElementById("monthDate").value;
         if (!monthInput) {
@@ -928,9 +929,9 @@
         }
         const from = `${monthInput}-01`;
         const to = new Date(new Date(from).getFullYear(), new Date(from).getMonth() + 1, 0).toISOString().split("T")[0];
-        url = `https://maxmocattendance-50029336824.development.catalystappsail.in/api/view-attendance/filter/with-status-counts?id=${selected}&fromDate=${from}&toDate=${to}`;
+        url = `http://localhost:8080/api/view-attendance/filter/with-status-counts?id=${selected}&fromDate=${from}&toDate=${to}`;
       } else {
-        url = `https://maxmocattendance-50029336824.development.catalystappsail.in/api/view-attendance/filter/with-status-counts?id=${selected}`;
+        url = `http://localhost:8080/api/view-attendance/filter/with-status-counts?id=${selected}`;
       }
 
       const res = await fetch(url);

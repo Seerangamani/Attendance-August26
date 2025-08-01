@@ -16,11 +16,25 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/api")
-@CrossOrigin(origins = "http://localhost:3000") // adjust if needed
+//@CrossOrigin(
+//        origins = {
+//                "http://localhost:3000",
+//                "http://localhost:5173"
+//        },
+//        allowCredentials = "true",
+//        methods = {RequestMethod.GET, RequestMethod.POST, RequestMethod.OPTIONS, RequestMethod.PUT, RequestMethod.DELETE},
+//        allowedHeaders = "*"
+//)
+@CrossOrigin(origins = "*")
 public class LoginController {
 
     @Autowired
     private LoginService loginService;
+
+    @RequestMapping(value = "/login", method = RequestMethod.OPTIONS)
+    public ResponseEntity<?> handleOptions() {
+        return ResponseEntity.ok().build();
+    }
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody Map<String, String> request) {
@@ -31,14 +45,12 @@ public class LoginController {
             String password = request.get("password");
             String usertype = request.get("usertype");
 
-            // Validate required fields
             if (id == null || id.trim().isEmpty() ||
                     email == null || email.trim().isEmpty() ||
                     password == null || password.trim().isEmpty() ||
                     usertype == null || usertype.trim().isEmpty()) {
-                return ResponseEntity.status(HttpStatus.BAD_REQUEST).body
-                        (Map.of("Error:","All Fields Are Required ."));
-
+                return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                        .body(Map.of("error", "All Fields Are Required"));
             }
 
             if ("admin".equalsIgnoreCase(usertype)) {
@@ -52,9 +64,8 @@ public class LoginController {
                             "message", "Admin login successful"
                     ));
                 } else {
-                    return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(
-                            Map.of("error", "Invalid admin credentials")
-                    );
+                    return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                            .body(Map.of("error", "Invalid admin credentials"));
                 }
             } else if ("public".equalsIgnoreCase(usertype)) {
                 Optional<AttendanceUser> publicUserOpt = loginService.publicLogin(id, password);
@@ -64,21 +75,17 @@ public class LoginController {
                             "usertype", "public",
                             "id", pub.getId(),
                             "username", pub.getUsername(),
-                            "email", email, // Pass through the provided email
+                            "email", email,
                             "message", "Public login successful"
                     ));
                 } else {
-                    return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(
-                            Map.of("error", "Invalid public user credentials")
-                    );
+                    return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                            .body(Map.of("error", "Invalid public user credentials"));
                 }
             } else if ("employee".equalsIgnoreCase(usertype)) {
-                // Modified employee login - now only checks ID, email, and password
                 Optional<Employee> empOpt = loginService.employeeLogin(id, email, password);
                 if (empOpt.isPresent()) {
                     Employee emp = empOpt.get();
-
-                    // Return employee data as a Map instead of DTO
                     return ResponseEntity.ok(Map.of(
                             "usertype", "employee",
                             "id", emp.getId(),
@@ -87,38 +94,38 @@ public class LoginController {
                             "department", emp.getDepartment() != null ? emp.getDepartment() : "",
                             "designation", emp.getDesignation() != null ? emp.getDesignation() : "",
                             "gender", emp.getGender() != null ? emp.getGender() : "",
-                            "actualUserType", emp.getUsertype() != null ? emp.getUsertype() : "", // Add actual usertype
-                            "profileImage", emp.getProfileImage() != null ? Base64.getEncoder().encodeToString(emp.getProfileImage()) : null,
+                            "actualUserType", emp.getUsertype() != null ? emp.getUsertype() : "",
+                            "profileImage", emp.getProfileImage() != null ?
+                                    Base64.getEncoder().encodeToString(emp.getProfileImage()) : null,
                             "message", "Employee login successful"
                     ));
                 } else {
-                    return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(
-                            Map.of("error", "Invalid employee credentials. Please check your ID, email, and password.")
-                    );
+                    return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                            .body(Map.of("error", "Invalid employee credentials. Please check your ID, email, and password."));
                 }
             } else {
-                return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(
-                        Map.of("error", "Invalid user type. Please select Admin, Employee, or Public.")
-                );
+                return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                        .body(Map.of("error", "Invalid user type. Please select Admin, Employee, or Public."));
             }
         } catch (Exception e) {
-            e.printStackTrace(); // log error
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
-                    Map.of("error", "Internal Server Error: " + e.getMessage())
-            );
+            e.printStackTrace();
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of("error", "Internal Server Error: " + e.getMessage()));
         }
     }
 
-    // New endpoint to get individual employee data
+    @RequestMapping(value = "/employee/{id}", method = RequestMethod.OPTIONS)
+    public ResponseEntity<?> handleEmployeeOptions(@PathVariable String id) {
+        return ResponseEntity.ok().build();
+    }
+
     @GetMapping("/employee/{id}")
     public ResponseEntity<?> getEmployee(@PathVariable String id) {
         try {
             System.out.println("Getting employee data for ID: " + id);
-
             Optional<Employee> empOpt = loginService.getEmployeeById(id);
             if (empOpt.isPresent()) {
                 Employee emp = empOpt.get();
-
                 return ResponseEntity.ok(Map.of(
                         "id", emp.getId(),
                         "username", emp.getUsername() != null ? emp.getUsername() : "",
@@ -127,18 +134,17 @@ public class LoginController {
                         "designation", emp.getDesignation() != null ? emp.getDesignation() : "",
                         "gender", emp.getGender() != null ? emp.getGender() : "",
                         "usertype", emp.getUsertype() != null ? emp.getUsertype() : "",
-                        "profileImage", emp.getProfileImage() != null ? Base64.getEncoder().encodeToString(emp.getProfileImage()) : null
+                        "profileImage", emp.getProfileImage() != null ?
+                                Base64.getEncoder().encodeToString(emp.getProfileImage()) : null
                 ));
             } else {
-                return ResponseEntity.status(HttpStatus.NOT_FOUND).body(
-                        Map.of("error", "Employee not found")
-                );
+                return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                        .body(Map.of("error", "Employee not found"));
             }
         } catch (Exception e) {
             e.printStackTrace();
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
-                    Map.of("error", "Internal Server Error: " + e.getMessage())
-            );
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of("error", "Internal Server Error: " + e.getMessage()));
         }
     }
 }

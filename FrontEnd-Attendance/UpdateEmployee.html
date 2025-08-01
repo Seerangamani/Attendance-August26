@@ -13,7 +13,7 @@
 
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 25%, #3d6db8 50%, #4a7bc8 75%, #5a8fd8 100%);
+      background: white;
       min-height: 100vh;
       padding: 20px;
       position: relative;
@@ -505,7 +505,7 @@
     const tbody = document.getElementById('employee-table-body');
     tbody.innerHTML = '<tr><td colspan="7" class="loading">Loading employees...</td></tr>';
 
-    fetch("https://maxmocattendance-50029336824.development.catalystappsail.in/api/employees")
+    fetch("http://localhost:8080/api/employees")
       .then(res => {
         if (!res.ok) {
           throw new Error(`HTTP error! status: ${res.status}`);
@@ -520,7 +520,7 @@
         }
 
         data.forEach(emp => {
-          fetch(`https://maxmocattendance-50029336824.development.catalystappsail.in/api/employees/face-image/${emp.id}`)
+          fetch(`http://localhost:8080/api/employees/face-image/${emp.id}`)
             .then(imgRes => {
               if (imgRes.ok) {
                 return imgRes.json();
@@ -583,7 +583,7 @@
     document.getElementById('modal-password').value = emp.password || "";
 
     // Load current profile image
-    fetch(`https://maxmocattendance-50029336824.development.catalystappsail.in/api/employees/face-image/${emp.id}`)
+    fetch(`http://localhost:8080/api/employees/face-image/${emp.id}`)
       .then(res => {
         if (res.ok) {
           return res.json();
@@ -669,7 +669,7 @@
       console.log(key + ': ' + (value instanceof File ? `File: ${value.name} (${value.size} bytes)` : value));
     }
 
-    fetch(`https://maxmocattendance-50029336824.development.catalystappsail.in/api/employees/update/${id}`, {
+    fetch(`http://localhost:8080/api/employees/update/${id}`, {
       method: "PUT",
       body: formData
     })

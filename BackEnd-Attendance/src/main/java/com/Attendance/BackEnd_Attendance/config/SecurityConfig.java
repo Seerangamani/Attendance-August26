@@ -8,7 +8,6 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
-import java.util.Arrays;
 import java.util.List;
 
 @Configuration
@@ -26,33 +25,25 @@ public class SecurityConfig {
 
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
-        CorsConfiguration configuration = new CorsConfiguration();
+        CorsConfiguration config = new CorsConfiguration();
 
-        // Explicitly allow frontend origins
-        configuration.setAllowedOrigins(Arrays.asList(
-                "http://127.0.0.1:5500",
-                "http://127.0.0.1:5501",
-                "http://localhost:5500",
-                "http://localhost:5501",
+        // ✅ Updated to include your Live Server origins
+        config.setAllowedOriginPatterns(List.of(
                 "http://localhost:3000",
-                "https://attendance-portal-gilt.vercel.app" // ✅ Add your Vercel frontend here
+                "http://localhost:5173",
+                "http://localhost:8080",
+                "http://127.0.0.1:5501",    // Added for Live Server
+                "http://localhost:5501"     // Added as backup
         ));
 
-
-        // Allowed methods
-        configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"));
-
-        // Allowed headers
-        configuration.setAllowedHeaders(Arrays.asList("*"));
-
-        // Allow credentials if needed (set false if not)
-        configuration.setAllowCredentials(true);
-
-        configuration.setExposedHeaders(Arrays.asList("Authorization", "Content-Type", "Accept"));
+        config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS", "HEAD", "PATCH"));
+        config.setAllowedHeaders(List.of("*"));
+        config.setAllowCredentials(true);
+        config.setExposedHeaders(List.of("Authorization", "Content-Type"));
+        config.setMaxAge(3600L);
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        source.registerCorsConfiguration("/**", configuration);
-
+        source.registerCorsConfiguration("/**", config);
         return source;
     }
 }

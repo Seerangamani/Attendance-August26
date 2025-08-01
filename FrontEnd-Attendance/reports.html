@@ -13,7 +13,7 @@
 
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 25%, #3d6db8 50%, #4a7bc8 75%, #5a8fd8 100%);
+      background: white;
       min-height: 100vh;
       padding: 20px;
       color: #333;
@@ -56,7 +56,7 @@
     }
 
     .header-section {
-      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      background: white;
       padding: 10px 10px 10px;
       text-align: center;
       color: white;
@@ -645,7 +645,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
 
 <script>
-const apiUrl = 'https://maxmocattendance-50029336824.development.catalystappsail.in/api/report/attendance-report';
+const apiUrl = 'http://localhost:8080/api/report/attendance-report';
 
 // Store current data for PDF generation and filtering
 let currentEmployeeData = [];

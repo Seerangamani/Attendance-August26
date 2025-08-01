@@ -17,7 +17,7 @@
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 25%, #3d6db8 50%, #4a7bc8 75%, #5a8fd8 100%);
+      background: white;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -27,17 +27,17 @@
     }
 
     .logo {
-      width: 100px;
-      height: 70px;
+      width: 240px;
+      height: 100px;
       object-fit: contain;
       margin-bottom: 8px;
       filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
     }
     .login-style{
        font-family: "Libertinus Math", system-ui;
-       font-weight: 400;
+       font-weight: 300;
        font-style: normal;
-       font-size: 40px;
+       font-size: 30px;
        letter-spacing: 3px;
     }
 
@@ -111,7 +111,8 @@
 
     button {
       padding: 14px 20px;
-      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      /* background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); */
+      background-color: black;
       color: white;
       border: none;
       border-radius: 8px;
@@ -208,7 +209,7 @@
 </head>
 <body>
   <div class="login-container">
-    <img src="images/mmw_logo.png" alt="Logo" class="logo" />
+    <img src="images/new_mmw_logo.png" alt="Logo" class="logo" />
     <h2 class="login-style">Login</h2>
     <form id="loginForm">
       <div class="input-group">
@@ -251,7 +252,7 @@
         password: document.getElementById("password").value
       };
 
-      fetch("https://maxmocattendance-50029336824.development.catalystappsail.in/api/login", {
+      fetch("http://localhost:8080/api/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data)

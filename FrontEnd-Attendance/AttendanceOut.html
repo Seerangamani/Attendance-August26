@@ -974,7 +974,7 @@ async function handlePublicCheckout(base64Image) {
         const apiAttempts = [
             // Original checkout endpoint
             {
-                url: 'https://maxmocattendance-50029336824.development.catalystappsail.in/api/face-recognition/process-checkout',
+                url: 'http://localhost:8080/api/face-recognition/process-checkout',
                 payload: { 
                     employeeId: "public",
                     liveImage: base64Image,
@@ -983,7 +983,7 @@ async function handlePublicCheckout(base64Image) {
             },
             // Alternative checkout endpoint
             {
-                url: 'https://maxmocattendance-50029336824.development.catalystappsail.in/api/face-recognition/checkout',
+                url: 'http://localhost:8080/api/face-recognition/checkout',
                 payload: { 
                     employeeId: "public",
                     liveImage: base64Image,
@@ -992,7 +992,7 @@ async function handlePublicCheckout(base64Image) {
             },
             // Generic face recognition endpoint with checkout action
             {
-                url: 'https://maxmocattendance-50029336824.development.catalystappsail.in/api/face-recognition/recognize',
+                url: 'http://localhost:8080/api/face-recognition/recognize',
                 payload: { 
                     employeeId: "public",
                     liveImage: base64Image,
@@ -1002,7 +1002,7 @@ async function handlePublicCheckout(base64Image) {
             },
             // Same endpoint as check-in but with different action
             {
-                url: 'https://maxmocattendance-50029336824.development.catalystappsail.in/api/face-recognition/process-checkin',
+                url: 'http://localhost:8080/api/face-recognition/process-checkin',
                 payload: { 
                     employeeId: "public",
                     liveImage: base64Image,
@@ -1011,7 +1011,7 @@ async function handlePublicCheckout(base64Image) {
             },
             // Generic attendance endpoint
             {
-                url: 'https://maxmocattendance-50029336824.development.catalystappsail.in/api/attendance/face-recognition',
+                url: 'http://localhost:8080/api/attendance/face-recognition',
                 payload: { 
                     employeeId: "public",
                     image: base64Image,
