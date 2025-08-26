@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - Attendance Management System</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Libertinus+Math&display=swap" rel="stylesheet">
     <style>
         * {
@@ -22,10 +22,25 @@
         }
 
         .main-heading{
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 700;
-            font-size: 60px;
-            letter-spacing: 10px;
+            font-family: "Roboto Flex", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 1500;
+            font-style: normal;
+            font-variation-settings:
+                "slnt" 0,
+                "wdth" 100,
+                "GRAD" 0,
+                "XOPQ" 96,
+                "XTRA" 468,
+                "YOPQ" 79,0
+                "YTAS" 750,
+                "YTDE" -203,
+                "YTFI" 738,
+                "YTLC" 514,
+                "YTUC" 712;
+            font-size: 70px;
+            letter-spacing: 5px;
+            
         }
         .dashboard-title{
             font-family: "Libertinus Math", system-ui;
@@ -271,7 +286,7 @@
         }
 
         .stat-card {
-            background: white;
+            background: rgba(255, 255, 255, 0.6);
             padding: 1.5rem;
             border-radius: 12px;
             text-align: center;
@@ -284,31 +299,30 @@
         }
 
         .stat-icon {
-            width: 48px;
-            height: 48px;
+            width: 40px;
+            height: 40px;
             border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
             margin: 0 auto 1rem;
-            color: white;
-            font-weight: bold;
+            background: white;
+            border: 1px solid #e2e8f0;
         }
 
         .stat-icon svg {
-            width: 24px;
-            height: 24px;
-            fill: currentColor;
+            width: 20px;
+            height: 20px;
         }
 
-        /* Individual stat card icon colors */
-        .stat-card:nth-child(1) .stat-icon { background: #3182ce; }
-        .stat-card:nth-child(2) .stat-icon { background: #38a169; }
-        .stat-card:nth-child(3) .stat-icon { background: #3182ce; }
-        .stat-card:nth-child(4) .stat-icon { background: #e53e3e; }
-        .stat-card:nth-child(5) .stat-icon { background: #d69e2e; }
-        .stat-card:nth-child(6) .stat-icon { background: #805ad5; }
-        .stat-card:nth-child(7) .stat-icon { background: #3182ce; }
+        /* Individual stat card icon colors to match the numbers */
+        .stat-card:nth-child(1) .stat-icon svg { fill: #3182ce; } /* Blue */
+        .stat-card:nth-child(2) .stat-icon svg { fill: #38a169; } /* Green */
+        .stat-card:nth-child(3) .stat-icon svg { fill: #3182ce; } /* Blue */
+        .stat-card:nth-child(4) .stat-icon svg { fill: #e53e3e; } /* Red */
+        .stat-card:nth-child(5) .stat-icon svg { fill: #d69e2e; } /* Orange/Yellow */
+        .stat-card:nth-child(6) .stat-icon svg { fill: #805ad5; } /* Purple */
+        .stat-card:nth-child(7) .stat-icon svg { fill: #3182ce; } /* Blue */
 
         .stat-card:hover {
             transform: translateY(-4px);
@@ -412,8 +426,8 @@
             }
 
             .logout-btn {
-                width: 45px;
-                height: 45px;
+                width: 20px;
+                height: 20px;
             }
 
             .logout-btn::after {
@@ -541,9 +555,7 @@
       </a>
       <a href="employeelist.html" class="nav-btn">
         <div class="nav-btn-icon">
-          <svg viewBox="0 0 24 24">
-            <path d="M16 4c0-1.11.89-2 2-2s2 .89 2 2-.89 2-2 2-2-.89-2-2zm4 18v-6h2.5l-2.54-7.63A3.02 3.02 0 0 0 16.5 6c-.87 0-1.63.48-2.03 1.18L12 14h-1V8c0-.55-.45-1-1-1H6c-.55 0-1 .45-1 1v6H4c-1.1 0-2 .9-2 2v6h2v-6h2v6h2v-6h2v6h2zm-11.5-9.5c1.38 0 2.5-1.12 2.5-2.5S9.88 7 8.5 7 6 8.12 6 9.5s1.12 2.5 2.5 2.5z"/>
-          </svg>
+         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M320 80C377.4 80 424 126.6 424 184C424 241.4 377.4 288 320 288C262.6 288 216 241.4 216 184C216 126.6 262.6 80 320 80zM96 152C135.8 152 168 184.2 168 224C168 263.8 135.8 296 96 296C56.2 296 24 263.8 24 224C24 184.2 56.2 152 96 152zM0 480C0 409.3 57.3 352 128 352C140.8 352 153.2 353.9 164.9 357.4C132 394.2 112 442.8 112 496L112 512C112 523.4 114.4 534.2 118.7 544L32 544C14.3 544 0 529.7 0 512L0 480zM521.3 544C525.6 534.2 528 523.4 528 512L528 496C528 442.8 508 394.2 475.1 357.4C486.8 353.9 499.2 352 512 352C582.7 352 640 409.3 640 480L640 512C640 529.7 625.7 544 608 544L521.3 544zM472 224C472 184.2 504.2 152 544 152C583.8 152 616 184.2 616 224C616 263.8 583.8 296 544 296C504.2 296 472 263.8 472 224zM160 496C160 407.6 231.6 336 320 336C408.4 336 480 407.6 480 496L480 512C480 529.7 465.7 544 448 544L192 544C174.3 544 160 529.7 160 512L160 496z"/></svg>
         </div>
         Employee List
       </a>
@@ -590,18 +602,15 @@
       <div class="dashboard-stats">
         <div class="stat-card">
           <div class="stat-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M16 4c0-1.11.89-2 2-2s2 .89 2 2-.89 2-2 2-2-.89-2-2zm4 18v-6h2.5l-2.54-7.63A3.02 3.02 0 0 0 16.5 6c-.87 0-1.63.48-2.03 1.18L12 14h-1V8c0-.55-.45-1-1-1H6c-.55 0-1 .45-1 1v6H4c-1.1 0-2 .9-2 2v6h2v-6h2v6h2v-6h2v6h2zm-11.5-9.5c1.38 0 2.5-1.12 2.5-2.5S9.88 7 8.5 7 6 8.12 6 9.5s1.12 2.5 2.5 2.5z"/>
-            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M320 80C377.4 80 424 126.6 424 184C424 241.4 377.4 288 320 288C262.6 288 216 241.4 216 184C216 126.6 262.6 80 320 80zM96 152C135.8 152 168 184.2 168 224C168 263.8 135.8 296 96 296C56.2 296 24 263.8 24 224C24 184.2 56.2 152 96 152zM0 480C0 409.3 57.3 352 128 352C140.8 352 153.2 353.9 164.9 357.4C132 394.2 112 442.8 112 496L112 512C112 523.4 114.4 534.2 118.7 544L32 544C14.3 544 0 529.7 0 512L0 480zM521.3 544C525.6 534.2 528 523.4 528 512L528 496C528 442.8 508 394.2 475.1 357.4C486.8 353.9 499.2 352 512 352C582.7 352 640 409.3 640 480L640 512C640 529.7 625.7 544 608 544L521.3 544zM472 224C472 184.2 504.2 152 544 152C583.8 152 616 184.2 616 224C616 263.8 583.8 296 544 296C504.2 296 472 263.8 472 224zM160 496C160 407.6 231.6 336 320 336C408.4 336 480 407.6 480 496L480 512C480 529.7 465.7 544 448 544L192 544C174.3 544 160 529.7 160 512L160 496z"/></svg>
+
           </div>
           <div class="stat-number" id="totalEmployees">--</div>
           <div class="stat-label">Total Employees</div>
         </div>
         <div class="stat-card">
           <div class="stat-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-            </svg>
+           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M136 192C136 125.7 189.7 72 256 72C322.3 72 376 125.7 376 192C376 258.3 322.3 312 256 312C189.7 312 136 258.3 136 192zM48 546.3C48 447.8 127.8 368 226.3 368L285.7 368C384.2 368 464 447.8 464 546.3C464 562.7 450.7 576 434.3 576L77.7 576C61.3 576 48 562.7 48 546.3zM544 160C557.3 160 568 170.7 568 184L568 232L616 232C629.3 232 640 242.7 640 256C640 269.3 629.3 280 616 280L568 280L568 328C568 341.3 557.3 352 544 352C530.7 352 520 341.3 520 328L520 280L472 280C458.7 280 448 269.3 448 256C448 242.7 458.7 232 472 232L520 232L520 184C520 170.7 530.7 160 544 160z"/></svg>
           </div>
           <div class="stat-number" id="presentToday">--</div>
           <div class="stat-label">Present Today</div>
@@ -617,9 +626,7 @@
         </div>
         <div class="stat-card">
           <div class="stat-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
-            </svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M136 192C136 125.7 189.7 72 256 72C322.3 72 376 125.7 376 192C376 258.3 322.3 312 256 312C189.7 312 136 258.3 136 192zM48 546.3C48 447.8 127.8 368 226.3 368L285.7 368C384.2 368 464 447.8 464 546.3C464 562.7 450.7 576 434.3 576L77.7 576C61.3 576 48 562.7 48 546.3zM472 232L616 232C629.3 232 640 242.7 640 256C640 269.3 629.3 280 616 280L472 280C458.7 280 448 269.3 448 256C448 242.7 458.7 232 472 232z"/></svg>
           </div>
           <div class="stat-number" id="absent">--</div>
           <div class="stat-label">Absent</div>
@@ -686,7 +693,7 @@
         // sessionStorage.clear();
         
         // Redirect to login page
-        window.location.href = "index.html";
+        window.location.href = "title.html";
       }
     }
   </script>

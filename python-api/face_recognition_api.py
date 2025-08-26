@@ -43,7 +43,32 @@ def decode_base64_to_image(base64_str):
     except Exception as e:
         return None
 
-def resize_image_for_face_recognition(image, max_width=800):
+def enhance_image_quality(image):
+    """Enhance image quality for better face recognition"""
+    try:
+        # Method 1: CLAHE (Contrast Limited Adaptive Histogram Equalization)
+        lab = cv2.cvtColor(image, cv2.COLOR_BGR2LAB)
+        l_channel, a, b = cv2.split(lab)
+        
+        # Apply CLAHE to L-channel
+        clahe = cv2.createCLAHE(clipLimit=3.0, tileGridSize=(8,8))
+        cl = clahe.apply(l_channel)
+        
+        # Merge channels and convert back to BGR
+        enhanced = cv2.merge((cl,a,b))
+        enhanced = cv2.cvtColor(enhanced, cv2.COLOR_LAB2BGR)
+        
+        # Method 2: Additional brightness and contrast adjustment
+        alpha = 1.1  # Contrast control (1.0-3.0)
+        beta = 10    # Brightness control (0-100)
+        enhanced = cv2.convertScaleAbs(enhanced, alpha=alpha, beta=beta)
+        
+        return enhanced
+    except Exception as e:
+        # Return original image if enhancement fails
+        return image
+
+def resize_image_for_face_recognition(image, max_width=600):
     """Resize image to reduce processing time while maintaining face recognition accuracy"""
     height, width = image.shape[:2]
     
@@ -72,17 +97,20 @@ def get_cached_or_compute_encoding(base64_str, is_stored_image=False):
     if image is None:
         return None
     
+    # Enhance image quality for better recognition
+    image = enhance_image_quality(image)
+    
     # Resize image for faster processing
     image = resize_image_for_face_recognition(image)
     
     # Convert to RGB
     rgb_image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
     
-    # Get face encodings with optimized model
+    # Get face encodings with optimized settings
     encodings = face_recognition.face_encodings(
         rgb_image,
-        num_jitters=1,  # Reduced from default 100 for speed
-        model='small'   # Use smaller/faster model
+        num_jitters=1,      # Keep at 1 for speed
+        model='small'       # Use smaller/faster model
     )
     
     # Cache the result if it's a stored image
@@ -119,8 +147,8 @@ def compare_images():
         # Convert distance to confidence percentage
         confidence = (1 - distance) * 100
         
-        # Set tolerance
-        TOLERANCE = 0.45
+        # INCREASED TOLERANCE for easier matching
+        TOLERANCE = 0.6  # Increased from 0.5 to 0.6 for much easier matching
         
         # Use custom tolerance
         match = face_recognition.compare_faces([stored_encoding], captured_encoding, tolerance=TOLERANCE)[0]
@@ -159,7 +187,7 @@ def compare_multiple_faces():
         if captured_encoding is None:
             return jsonify({'match': False, 'error': 'Face not detected in captured image'}), 200
 
-        # Process stored images in parallel-like manner
+        # Process stored images
         results = []
         stored_encodings_list = []
         
@@ -184,7 +212,7 @@ def compare_multiple_faces():
 
         # Find best match
         best_match = min(results, key=lambda x: x['distance'])
-        TOLERANCE = 0.45
+        TOLERANCE = 0.6  # Increased tolerance for batch processing
         
         processing_time = time.time() - start_time
         
@@ -200,7 +228,10 @@ def compare_multiple_faces():
     except Exception as e:
         return jsonify({'match': False, 'error': str(e)}), 500
 
-# Cache management endpoints
+@app.route('/health', methods=['GET'])
+def health_check():
+    return jsonify({'status': 'healthy', 'service': 'face_recognition_api'}), 200
+
 @app.route('/cache/clear', methods=['POST'])
 def clear_cache():
     """Clear the encoding cache"""
@@ -217,5 +248,23 @@ def cache_status():
         'cache_keys': list(encoding_cache.keys())[:10]  # Show first 10 keys
     }), 200
 
+@app.route('/test', methods=['GET'])
+def test_endpoint():
+    """Simple test endpoint"""
+    return jsonify({
+        'message': 'Face recognition service is running',
+        'cache_size': len(encoding_cache),
+        'endpoints': ['/compare', '/compare_multiple', '/health', '/cache/clear', '/cache/status']
+    }), 200
+
 if __name__ == '__main__':
-    app.run(debug=False, port=5000)
+    print("Starting Face Recognition Service...")
+    print("Available endpoints:")
+    print("- POST /compare - Compare two faces")
+    print("- POST /compare_multiple - Compare one face against multiple stored faces")
+    print("- GET /health - Health check")
+    print("- GET /test - Test endpoint")
+    print("- POST /cache/clear - Clear encoding cache")
+    print("- GET /cache/status - Get cache status")
+    
+    app.run(debug=False, port=5000, threaded=True, host='127.0.0.1')

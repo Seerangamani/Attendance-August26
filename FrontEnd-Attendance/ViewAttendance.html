@@ -37,11 +37,12 @@
       align-items: center;
       gap: 8px;
       padding: 12px 20px;
-      background: black;
+      background: white;
       backdrop-filter: blur(10px);
-      border: 1px solid rgba(79, 70, 229, 0.2);
-      border-radius: 50px;
-      color: white;
+      /* border: 1px solid rgba(79, 70, 229, 0.2); */
+      border-radius: 12px; 
+      /* border-radius: 50px; */
+      color: black;
       font-size: 14px;
       font-weight: 500;
       transition: all 0.3s ease;
@@ -57,7 +58,7 @@
     }
 
     .back-button:hover {
-      background: rgba(79, 70, 229, 0.2);
+      background: burlywood;
       transform: translateY(-50%) translateY(-2px);
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
     }
@@ -388,7 +389,7 @@
     }
 
     .filter-options label:hover {
-      border-color: #4f46e5;
+      border-color:black;
       background: #f0f9ff;
     }
 
@@ -397,9 +398,9 @@
     }
 
     .filter-options label:has(input:checked) {
-      background: #4f46e5;
+      background:black;
       color: white;
-      border-color: #4f46e5;
+      border-color:black;
     }
 
     #monthField, #dateRangeFields {
@@ -433,7 +434,7 @@
 
     .filters button {
       padding: 12px 25px;
-      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      background: black;
       color: white;
       border: none;
       border-radius: 8px;
@@ -473,7 +474,7 @@
       transform: translateX(-50%);
       width: 60px;
       height: 3px;
-      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      background: black;
       border-radius: 2px;
     }
 
@@ -717,7 +718,7 @@
       Back to Dashboard
     </button>
     <div class="header-content">
-      <img src="images/new_mmw_logo.png" alt="MMW Logo" class="logo-image">
+      <!-- <img src="images/new_mmw_logo.png" alt="MMW Logo" class="logo-image"> -->
       <h1>Employee Attendance Viewer</h1>
       <p>Track and manage employee attendance efficiently</p>
     </div>
